@@ -1,8 +1,10 @@
+CREATE TYPE recipe_tags AS ENUM ('frukost', 'lunch', 'middag', 'dessert', 'soppa', 'brod', 'bakverk', 'drycker', 'snack');
+
 CREATE TABLE recipes(
     "id" UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     "name" TEXT NOT NULL,
     "description" TEXT,
-    "tags" JSONB, 
+    "tags" recipe_tags[], 
     "ingredients" JSONB NOT NULL,
     "instructions" JSONB NOT NULL,
     "notes" JSONB,

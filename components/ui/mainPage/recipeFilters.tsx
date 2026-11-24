@@ -2,7 +2,7 @@
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Button } from "@/components/ui/button";
-import { RECIPE_TYPES } from "@/lib/types";
+import { RECIPE_TAGS } from "@/lib/types";
 
 interface RecipeFiltersProps {
     onChange: (selectedTypes: string[]) => void;
@@ -30,9 +30,9 @@ export const RecipeFilters = ({ onChange, selectedFilters }: RecipeFiltersProps)
             </Button>
 
             <ToggleGroup multiple className="flex gap-2" onValueChange={handleToggle} value={selectedFilters}>
-                {RECIPE_TYPES.map((type) => (
-                    <ToggleGroupItem key={type.value} value={type.value} className="bg-card border border-border p-4 cursor-pointer aria-pressed:bg-accent">
-                        {type.label}
+                {RECIPE_TAGS.map((tag) => (
+                    <ToggleGroupItem key={tag.value} value={tag.value} className="bg-card border border-border p-4 cursor-pointer aria-pressed:bg-accent">
+                        {tag.label}
                     </ToggleGroupItem>
                 ))}
             </ToggleGroup>
