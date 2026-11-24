@@ -51,7 +51,7 @@ function useFilteredRecipes(promise: Promise<RecipeItem[]>, query: string, filte
             const matchesQuery = !q || r.name.toLowerCase().includes(q); //recipe name search
             const matchesFilters = filters.every((filter) => r.tags.includes(filter));// recipe tag search, no match if all filter tags are not matched
             return matchesQuery && matchesFilters;
-        });
+        }).slice(0, 9);
     }, [recipes, query, filters]);
 }
 
@@ -62,5 +62,9 @@ function RecipeCount(props: { promise: Promise<RecipeItem[]>; query: string; fil
 
 function RecipeList(props: { promise: Promise<RecipeItem[]>; query: string; filters: RecipeTag[] }) {
     const filtered = useFilteredRecipes(props.promise, props.query, props.filters);
-    return filtered.map((r) => <RecipeCard key={r.id} recipe={r} />);
+    return (
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((r) => <RecipeCard key={r.id} recipe={r} />)}
+        </div>
+    )
 }

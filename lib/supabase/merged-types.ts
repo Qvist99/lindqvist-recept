@@ -10,7 +10,7 @@ export type Database = MergeDeep<
                 recipes: {
                     Row: {
                         ingredients: Ingredient[];
-                        breadcrumbs: Breadcrumb[];
+                        breadcrumbs: Breadcrumb;
                         tags: RecipeTag[];
                     };
                 };
