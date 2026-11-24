@@ -1,11 +1,18 @@
-import { HeaderRow } from "@/components/ui/mainPage/headerRow";
+import { getRecipes } from "@/lib/supabase/queries/recipes";
 import { RecipeBrowser } from "@/components/ui/mainPage/recipeBrowser";
 
 export default function Home() {
+  const recipes = getRecipes().then(({ data, error }) => {
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    return data;
+  });
+
   return (
     <div className="mt-8 px-1 overflow-hidden">
-      <HeaderRow title="Recept 001200515" itemCount={5} />
-      <RecipeBrowser />
+      <RecipeBrowser recipes={recipes} />
     </div>
   );
 }

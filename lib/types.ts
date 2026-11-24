@@ -1,3 +1,5 @@
+import { Database } from "@/lib/supabase/merged-types";
+
 export const RECIPE_TAGS = [
     { value: "frukost", label: "Frukost" },
     { value: "lunch", label: "Lunch" },
@@ -10,7 +12,9 @@ export const RECIPE_TAGS = [
     { value: "snack", label: "Snack" },
 ] as const;
 
-export type ingredient = {
+export type RecipeTag = typeof RECIPE_TAGS[number]["value"];
+
+export type Ingredient = {
     group: string;
     items: {
         item: string;
@@ -19,8 +23,11 @@ export type ingredient = {
     }[];
 }
 
-export type breadcrumb = {
+export type Breadcrumb = {
     time: string | null;
     ammount: string | null;
 }
 
+export type Recipe = Database["public"]["Tables"]["recipes"]["Row"];
+
+export type RecipeItem = Omit<Recipe, "ingredients" | "instructions" | "notes">;

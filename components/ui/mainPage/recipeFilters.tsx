@@ -2,16 +2,16 @@
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Button } from "@/components/ui/button";
-import { RECIPE_TAGS } from "@/lib/types";
+import { RECIPE_TAGS, RecipeTag } from "@/lib/types";
 
 interface RecipeFiltersProps {
-    onChange: (selectedTypes: string[]) => void;
-    selectedFilters: string[];
+    onChange: (selectedTypes: RecipeTag[]) => void;
+    selectedFilters: RecipeTag[];
 }
 
 export const RecipeFilters = ({ onChange, selectedFilters }: RecipeFiltersProps) => {
     function handleToggle(value: string[]) {
-        onChange(value);
+        onChange(value as RecipeTag[]);
     }
 
     function handleAllClick() {
