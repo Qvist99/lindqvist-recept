@@ -20,7 +20,7 @@ export const RecipePagination = ({ currentPage, onPageChange, itemsPerPage, item
     return (
         <div className=" flex max-lg:justify-center lg:justify-between items-center mt-4 ">
             <div className="text-sm text-muted-foreground hidden lg:block">
-                Showing {lowDisplayedCount} - {Math.min(lowDisplayedCount + itemsPerPage - 1, itemCount)} of {itemCount} recipes
+                Visar {lowDisplayedCount} - {Math.min(lowDisplayedCount + itemsPerPage - 1, itemCount)} av {itemCount} recept
             </div>
             <Pagination className="w-fit mx-0">
                 <PaginationContent>
