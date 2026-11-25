@@ -1,8 +1,8 @@
 
 import { RefObject, useEffect, useState } from "react";
 import { RecipeItem, RecipeTag } from "@/lib/types";
-import { RecipeCard } from "./recipeCard";
-import { RecipePagination } from "./recipePagination";
+import { RecipeCard } from "@/components/ui/mainPage/recipeCard";
+import { RecipePagination } from "@/components/ui/mainPage/recipePagination";
 import { useFilteredRecipes } from "@/lib/hooks/user-filtered-recipes";
 import Link from "next/link";
 

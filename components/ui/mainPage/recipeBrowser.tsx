@@ -5,7 +5,7 @@ import { RecipeFilters } from "@/components/ui/mainPage/recipeFilters"
 import { Suspense, useRef, useState } from "react";
 import { RecipeItem, RecipeTag } from "@/lib/types";
 import { useFilteredRecipes } from "@/lib/hooks/user-filtered-recipes";
-import { RecipeList } from "./recipeList";
+import { RecipeList } from "@/components/ui/mainPage/recipeList";
 
 interface RecipeBrowserProps {
     recipes: Promise<RecipeItem[]>

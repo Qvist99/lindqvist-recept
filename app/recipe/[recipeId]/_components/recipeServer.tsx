@@ -1,5 +1,5 @@
 import { getRecipeById } from "@/lib/supabase/queries/recipes";
-import { redirect } from "next/dist/client/components/navigation";
+import { redirect } from "next/navigation";
 import { RecipeView } from "@/components/ui/recipe/recipeView";
 
 interface RecipeServerProps {
