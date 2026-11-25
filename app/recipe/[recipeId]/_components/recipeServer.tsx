@@ -1,6 +1,7 @@
 import { getRecipeById } from "@/lib/supabase/queries/recipes";
 import { redirect } from "next/navigation";
 import { RecipeView } from "@/components/ui/recipe/recipeView";
+import { connection } from "next/server";
 
 interface RecipeServerProps {
     params: Promise<{ recipeId: string }>;
@@ -8,6 +9,7 @@ interface RecipeServerProps {
 
 
 export default async function RecipeServer({ params }: RecipeServerProps) {
+    await connection();
     const { recipeId } = await params;
     const { data, error } = await getRecipeById(recipeId);
 
