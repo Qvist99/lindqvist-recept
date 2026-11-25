@@ -11,7 +11,7 @@ export default function Home() {
   });
 
   return (
-    <div className="mt-8 px-1 overflow-hidden">
+    <div className="px-1 overflow-hidden">
       <RecipeBrowser recipes={recipes} />
     </div>
   );

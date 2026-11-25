@@ -4,6 +4,7 @@ import { RecipeItem, RecipeTag } from "@/lib/types";
 import { RecipeCard } from "./recipeCard";
 import { RecipePagination } from "./recipePagination";
 import { useFilteredRecipes } from "@/lib/hooks/user-filtered-recipes";
+import Link from "next/link";
 
 interface RecipeListProps {
     promise: Promise<RecipeItem[]>;
@@ -32,7 +33,11 @@ export const RecipeList = ({ promise, query, filters, topPageRef, }: RecipeListP
     return (
         <div className="pb-8 lg:pb-0">
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-44 lg:min-h-140">
-                {paginated.map((r) => <RecipeCard key={r.id} recipe={r} />)}
+                {paginated.map((r) =>
+                    <Link key={r.id} href={`/recipe/${r.id}`}>
+                        <RecipeCard recipe={r} />
+                    </Link>
+                )}
             </div>
             <RecipePagination
                 currentPage={currentPage}

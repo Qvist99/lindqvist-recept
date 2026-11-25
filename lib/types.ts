@@ -28,6 +28,10 @@ export type Breadcrumb = {
     amount: string | null;
 }
 
+export type Instructions = string[];
+
+export type Notes = string[];
+
 export type Recipe = Database["public"]["Tables"]["recipes"]["Row"];
 
 export type RecipeItem = Omit<Recipe, "ingredients" | "instructions" | "notes">;

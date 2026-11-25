@@ -26,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("h-full", "antialiased", inter.variable, fraunces.variable)}
     >
-      <body className="min-h-full flex flex-col mx-4 md:mx-12 lg:mx-24 xl:mx-36">{children}</body>
+      <body className="min-h-full flex flex-col mx-4 md:mx-12 lg:mx-24 xl:mx-36 pt-8">{children}</body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 import { MergeDeep } from "type-fest";
 import { Database as DatabaseGenerated } from "./types";
-import type { Ingredient, Breadcrumb, RecipeTag } from "../types";
+import type { Ingredient, Breadcrumb, RecipeTag, Instructions, Notes } from "../types";
 // Override the type for a specific column in a view:
 export type Database = MergeDeep<
     DatabaseGenerated,
@@ -12,6 +12,8 @@ export type Database = MergeDeep<
                         ingredients: Ingredient[];
                         breadcrumbs: Breadcrumb;
                         tags: RecipeTag[];
+                        instructions: Instructions;
+                        notes: Notes | null;
                     };
                 };
             };
