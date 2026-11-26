@@ -1,11 +1,11 @@
 import { Recipe } from "@/lib/types";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { Tags } from "@/components/ui/tags"
-import { IngredientsCard } from "@/components/ui/recipe/ingredientsCard";
-import { InstructionsCard } from "@/components/ui/recipe/instructionsCard";
-import { NotesCard } from "@/components/ui/recipe/notesCard";
-import { BreadCrumbs } from "@/components/ui/breadCrumbs";
+import { Tags } from "@/components/recipes/tags"
+import { IngredientsCard } from "@/components/recipe/ingredientsCard";
+import { InstructionsCard } from "@/components/recipe/instructionsCard";
+import { NotesCard } from "@/components/recipe/notesCard";
+import { BreadCrumbs } from "@/components/recipes/breadCrumbs";
 
 interface RecipeViewProps {
     recipe: Recipe;

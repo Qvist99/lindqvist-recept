@@ -1,11 +1,11 @@
 "use client";
-import { HeaderRow } from "@/components/ui/mainPage/headerRow";
-import { SearchBar } from "@/components/ui/mainPage/searchBar"
-import { RecipeFilters } from "@/components/ui/mainPage/recipeFilters"
+import { HeaderRow } from "@/components/mainPage/headerRow";
+import { SearchBar } from "@/components/mainPage/searchBar"
+import { RecipeFilters } from "@/components/mainPage/recipeFilters"
 import { Suspense, useRef, useState } from "react";
 import { RecipeItem, RecipeTag } from "@/lib/types";
 import { useFilteredRecipes } from "@/lib/hooks/user-filtered-recipes";
-import { RecipeList } from "@/components/ui/mainPage/recipeList";
+import { RecipeList } from "@/components/mainPage/recipeList";
 
 interface RecipeBrowserProps {
     recipes: Promise<RecipeItem[]>

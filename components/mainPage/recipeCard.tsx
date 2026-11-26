@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Recipe } from "@/lib/types";
-import { Tags } from "@/components/ui/tags";
-import { BreadCrumbs } from "@/components/ui/breadCrumbs";
+import { Tags } from "@/components/recipes/tags";
+import { BreadCrumbs } from "@/components/recipes/breadCrumbs";
 
 interface RecipeCardProps {
     recipe: Omit<Recipe, "ingredients" | "instructions" | "notes">;
