@@ -7,8 +7,8 @@ CREATE TABLE recipes(
     "tags" recipe_tags[], 
     "ingredients" JSONB NOT NULL,
     "instructions" JSONB NOT NULL,
-    "notes" JSONB,
-    "breadcrumbs" JSONB
+    "note" TEXT,
+    "breadcrumb" JSONB
 );
 
 ALTER TABLE recipes ENABLE ROW LEVEL SECURITY;

@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "recipes": {
                   Row: {
-                    "breadcrumbs": Json | null,"description": string | null,"id": string,"ingredients": NonNullable<Json>,"instructions": NonNullable<Json>,"name": string,"notes": Json | null,"tags": Json | null
+                    "breadcrumb": Json | null,"description": string | null,"id": string,"ingredients": NonNullable<Json>,"instructions": NonNullable<Json>,"name": string,"note": string | null,"tags": (Database["public"]['Enums']["recipe_tags"])[] | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "breadcrumbs"?: Json | null,"description"?: string | null,"id"?: string,"ingredients": NonNullable<Json>,"instructions": NonNullable<Json>,"name": string,"notes"?: Json | null,"tags"?: Json | null
+                    "breadcrumb"?: Json | null,"description"?: string | null,"id"?: string,"ingredients": NonNullable<Json>,"instructions": NonNullable<Json>,"name": string,"note"?: string | null,"tags"?: (Database["public"]['Enums']["recipe_tags"])[] | null
                   }
                   Update: {
-                    "breadcrumbs"?: Json | null,"description"?: string | null,"id"?: string,"ingredients"?: NonNullable<Json>,"instructions"?: NonNullable<Json>,"name"?: string,"notes"?: Json | null,"tags"?: Json | null
+                    "breadcrumb"?: Json | null,"description"?: string | null,"id"?: string,"ingredients"?: NonNullable<Json>,"instructions"?: NonNullable<Json>,"name"?: string,"note"?: string | null,"tags"?: (Database["public"]['Enums']["recipe_tags"])[] | null
                   }
                   Relationships: [
                     
@@ -46,7 +46,7 @@ export type Database = {
             [_ in never]: never
           }
           Enums: {
-            [_ in never]: never
+            "recipe_tags": "frukost"|"lunch"|"middag"|"dessert"|"soppa"|"brod"|"bakverk"|"drycker"|"snack"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -166,7 +166,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            
+            "recipe_tags": ["frukost", "lunch", "middag", "dessert", "soppa", "brod", "bakverk", "drycker", "snack"]
           }
         }
 } as const

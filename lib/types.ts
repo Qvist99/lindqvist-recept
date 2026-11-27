@@ -18,8 +18,8 @@ export type Ingredient = {
     group: string;
     items: {
         item: string;
-        amount: string;
-        unit: string;
+        amount: string | null;
+        unit: string | null;
     }[];
 }
 
@@ -34,4 +34,4 @@ export type Notes = string[];
 
 export type Recipe = Database["public"]["Tables"]["recipes"]["Row"];
 
-export type RecipeItem = Omit<Recipe, "ingredients" | "instructions" | "notes">;
+export type RecipeItem = Omit<Recipe, "ingredients" | "instructions" | "note">;
