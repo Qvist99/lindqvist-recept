@@ -5,8 +5,8 @@ interface BreadCrumbsProps {
 }
 
 export const BreadCrumbs = ({ breadcrumbs }: BreadCrumbsProps) => {
-    const amount = breadcrumbs.amount;
-    const time = breadcrumbs.time;
+    const amount = breadcrumbs?.amount;
+    const time = breadcrumbs?.time;
 
     return (
         <div className="flex gap-2 items-center mt-auto">

@@ -14,7 +14,7 @@ export const RecipeCard = ({ recipe }: RecipeCardProps) => {
 
             <h3 className="text-xl ">{recipe.name}</h3>
             <p className="line-clamp-2">{recipe.description}</p>
-            <BreadCrumbs breadcrumbs={recipe.breadcrumbs} />
+            <BreadCrumbs breadcrumbs={recipe.breadcrumb} />
         </Card>
     );
 };

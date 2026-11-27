@@ -23,14 +23,14 @@ export const RecipeView = ({ recipe }: RecipeViewProps) => {
             <div className="flex flex-col gap-2 mt-6">
                 <Tags tags={recipe.tags} />
                 <h1 className="text-4xl leading-8">{recipe.name}</h1>
-                <BreadCrumbs breadcrumbs={recipe.breadcrumbs} />
+                <BreadCrumbs breadcrumbs={recipe.breadcrumb} />
             </div>
 
             <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[4fr_8fr] mt-4">
                 <IngredientsCard ingredients={recipe.ingredients} />
                 <InstructionsCard instructions={recipe.instructions} />
-                {recipe.notes && (
-                    <NotesCard notes={recipe.notes} />
+                {recipe.note && (
+                    <NotesCard note={recipe.note} />
                 )}
             </div>
 

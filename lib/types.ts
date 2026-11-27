@@ -26,11 +26,9 @@ export type Ingredient = {
 export type Breadcrumb = {
     time: string | null;
     amount: string | null;
-}
+} | null;
 
 export type Instructions = string[];
-
-export type Notes = string[];
 
 export type Recipe = Database["public"]["Tables"]["recipes"]["Row"];
 
