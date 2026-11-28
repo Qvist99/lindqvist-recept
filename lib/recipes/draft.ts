@@ -1,9 +1,9 @@
 import { RecipeTag, Recipe } from '@/lib/types';
 import { EditorState } from '@/lib/recipes/editor-reducer';
 import { recipeInsertSchema } from '@/lib/recipes/schema';
+import { type ExtractionResult } from './extraction';
 
-
-export type Section = "basics" | "breadcrumbs" | "ingredients" | "instructions" | "note";
+export type Section = "basics" | "breadcrumb" | "ingredients" | "instructions" | "note";
 
 export type DraftItem = { id: string, item: string, amount: string, unit: string };
 export type DraftGroup = { id: string, name: string, items: DraftItem[] };
@@ -45,7 +45,37 @@ export function isDraftEmpty(d: RecipeDraft) {
         && blank(d.note);
 }
 
-export function draftFromExtraction(ai: any /* ExtractionResult */): /* RecipeDraft */ any { /* add ids */ }
+export function draftFromExtraction(res: ExtractionResult): { draft: RecipeDraft; flags: EditorState["flags"] } {
+    const r = res.recipe;
+    const ingredients = r.ingredients.map((g) => ({
+        id: newId(), name: g.name,
+        items: g.items.map((i) => ({ id: newId(), ...i })),
+    }));
+    const instructions = r.instructions.map((text) => ({ id: newId(), text }));
+
+    // "ingredients.0.3.amount" -> "<item id>.amount", "instructions.2" -> "<step id>"
+    const mapField = (f: string) => {
+        const ing = f.match(/^ingredients\.(\d+)\.(\d+)\.(amount|unit|item)$/);
+        if (ing) return `${ingredients[+ing[1]]?.items[+ing[2]]?.id}.${ing[3]}`;
+        const step = f.match(/^instructions\.(\d+)$/);
+        if (step) return instructions[+step[1]]?.id ?? f;
+        return f; // "time" and "amount" stay as they are
+    };
+
+    const flags = Object.fromEntries(
+        Object.entries(res.flags).map(([section, flag]) => [
+            section, { message: flag.message, fields: flag.fields?.map(mapField) },
+        ])
+    );
+
+    return {
+        draft: {
+            title: r.title, description: r.description, tags: r.tags as RecipeTag[], time: r.time, amount: r.amount,
+            ingredients, instructions, note: r.note
+        },
+        flags,
+    };
+}
 
 export function toRecipeInsert(d: RecipeDraft): Omit<Recipe, "id"> {
     const t = (s: string) => s.trim();

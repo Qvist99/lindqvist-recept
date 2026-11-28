@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import type { Dispatch } from "react";
 import type { Action } from "@/lib/recipes/editor-reducer"
 import { editorReducer, initialState, needsReview, unresolved } from "@/lib/recipes/editor-reducer"
-import { isDraftEmpty, canPublish, toRecipeInsert } from "@/lib/recipes/draft"
+import { isDraftEmpty, canPublish, toRecipeInsert, draftFromExtraction } from "@/lib/recipes/draft"
 import { UploadCard } from "@/components/admin/uploadCard/uploadCard"
 import { BasicsSection } from "@/components/admin/basicsSection/basicsSection"
 import { BreadcrumbSection } from "@/components/admin/breadcrumbSection/breadcrumbsSection"
@@ -13,6 +13,7 @@ import { InstructionsSection } from "@/components/admin/instructionsSection/inst
 import { NoteSection } from "@/components/admin/noteSection/noteSection"
 import { PublishBar } from "@/components/admin/publishBar/publishBar"
 import { insertRecipe } from "@/lib/supabase/queries/recipes"
+import { extractRecipe } from "@/app/admin/actions";
 
 
 const DispatchContext = createContext<Dispatch<Action> | null>(null);
@@ -39,14 +40,27 @@ export const RecipeEditor = () => {
 
 
     async function handleExtract() {
-        console.log("Extracting with files:", files, "and pasted text:", pasted)
-        //Extraction logic goes here later
-        dispatch({
-            type: "extract_succeeded", draft: state.draft, flags: {
-                breadcrumbs: { message: "Handwriting unclear: the amount could be 24 or 21 buns.", fields: ["time"] },
-                ingredients: { message: "Handwriting unclear: the amount could be 24 or 21 buns.", fields: ["d4793770-cb67-4026-949f-937ddc197266.amount"] }
-            },
-        });
+        dispatch({ type: "extract_started" });
+
+        const body = new FormData();
+
+        files.forEach((file) => body.append("images", file));
+        body.append("text", pasted);
+
+        try {
+            const res = await extractRecipe(body);
+
+            if (!res.ok) {
+                dispatch({ type: "extract_failed", error: res.error })
+                return;
+            }
+
+            const { draft, flags } = draftFromExtraction({ recipe: res.recipe, flags: res.flags })
+            dispatch({ type: "extract_succeeded", draft, flags });
+
+        } catch (err) {
+            dispatch({ type: "extract_failed", error: "Något gick fel. Försök igen eller fyll i receptet för hand." });
+        }
     }
 
     function handlePublish() {
@@ -86,8 +100,8 @@ export const RecipeEditor = () => {
                 />
 
                 <fieldset disabled={extracting} className="flex flex-col gap-4">
-                    <BasicsSection draft={state.draft} />
-                    <BreadcrumbSection draft={state.draft} flag={needsReview(state, "breadcrumbs")} />
+                    <BasicsSection draft={state.draft} flag={needsReview(state, "basics")} />
+                    <BreadcrumbSection draft={state.draft} flag={needsReview(state, "breadcrumb")} />
                     <IngredientsSection groups={state.draft.ingredients} flag={needsReview(state, "ingredients")} />
                     <InstructionsSection instructions={state.draft.instructions} flag={needsReview(state, "instructions")} />
                     <NoteSection note={state.draft.note} flag={needsReview(state, "note")} />

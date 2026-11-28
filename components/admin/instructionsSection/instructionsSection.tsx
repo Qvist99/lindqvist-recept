@@ -5,17 +5,20 @@ import { SectionCard } from "@/components/admin/sectionCard";
 import { useState } from "react";
 import { TextAreaLabelGroup } from "@/components/admin/textAreaLabelGroup";
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 interface InstructionsSectionProps {
     instructions: DraftLine[];
     flag?: Flag
 }
 
+const FLAGGED = "border-amber-500 bg-amber-100";
+
+
 export const InstructionsSection = ({ instructions, flag }: InstructionsSectionProps) => {
     const dispatch = useEditorDispatch();
     const firstEmptyId = instructions.find(instruction => !instruction.text)?.id;
     const [editingId, setEditingId] = useState<string | null>(firstEmptyId || null);
-
 
     function handleAddLine() {
         const id = newId();
@@ -33,7 +36,7 @@ export const InstructionsSection = ({ instructions, flag }: InstructionsSectionP
             <ol className="flex flex-col gap-2">
                 {instructions.map((instruction, index) => (
                     <li key={instruction.id}>
-                        <div className="flex justify-between items-center">
+                        <div className={cn("flex justify-between items-center", flag?.fields?.includes(instruction.id) && FLAGGED)}>
 
                             {/* Edit mode  */}
                             {editingId === instruction.id ? (

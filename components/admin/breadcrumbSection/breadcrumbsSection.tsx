@@ -17,7 +17,7 @@ export const BreadcrumbSection = ({ draft, flag }: BreadcrumbsSectionProps) => {
         <SectionCard
             title="Tid och mängd"
             flag={flag}
-            onAccept={() => dispatch({ type: "accept", section: "breadcrumbs" })}
+            onAccept={() => dispatch({ type: "accept", section: "breadcrumb" })}
         >
             <div className="flex grow gap-2">
                 <InputLabelGroup
