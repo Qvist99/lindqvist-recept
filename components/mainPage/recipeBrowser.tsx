@@ -23,7 +23,7 @@ export const RecipeBrowser = ({ recipes }: RecipeBrowserProps) => {
 
     return (
         <>
-            <HeaderRow ref={topPageRef} title="Recept 001200515" itemCount={
+            <HeaderRow ref={topPageRef} title="Lindqvist Recept" itemCount={
                 <Suspense fallback={<span>...</span>}>
                     <RecipeCount promise={recipes} query={searchQuery} filters={selectedFilters} />
                 </Suspense>
