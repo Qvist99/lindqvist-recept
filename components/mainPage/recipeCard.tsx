@@ -4,7 +4,7 @@ import { Tags } from "@/components/recipes/tags";
 import { BreadCrumbs } from "@/components/recipes/breadCrumbs";
 
 interface RecipeCardProps {
-    recipe: Omit<Recipe, "ingredients" | "instructions" | "notes">;
+    recipe: Omit<Recipe, "ingredients" | "instructions" | "note">;
 }
 
 export const RecipeCard = ({ recipe }: RecipeCardProps) => {
