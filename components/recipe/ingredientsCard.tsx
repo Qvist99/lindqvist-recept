@@ -18,7 +18,11 @@ export const IngredientsCard = ({ ingredients }: IngredientsCardProps) => {
 
                     <ul className="list-disc list-inside font-serif text-base ">
                         {ingredient.items.map((item, itemIndex) => (
-                            <li key={itemIndex} className="mb-2">{item.amount} {item.unit} {item.item}</li>
+                            <li key={itemIndex} className="mb-2">
+                                {item.amount && <span>{item.amount} </span>}
+                                {item.unit && <span>{item.unit} </span>}
+                                {item.item && <span>{item.item}</span>}
+                            </li>
                         ))}
                     </ul>
                 </div>
