@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient } from "@/lib/supabase/server"
+import { getAuthenticatedUser } from "@/lib/supabase/queries/auth"
 import { Recipe } from "@/lib/types"
 
 export async function getRecipes() {
@@ -24,12 +25,7 @@ export async function getRecipeById(id: string) {
 
 
 export async function insertRecipe(recipe: Omit<Recipe, "id">) {
-    const supabase = await createClient();
-
-    const user = await supabase.auth.getUser();
-    if (!user.data?.user) {
-        throw new Error("User not authenticated");
-    }
+    const { supabase } = await getAuthenticatedUser();
 
     return supabase
         .from("recipes")

@@ -1,7 +1,7 @@
 "use server";
 import Anthropic from "@anthropic-ai/sdk";
 import { extractRecipeWithAI } from "@/lib/ai/extractRecipe";
-import { createClient } from "@/lib/supabase/server"
+import { getUser } from "@/lib/supabase/queries/auth";
 
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
 type AcceptedType = (typeof ACCEPTED_TYPES)[number];
@@ -20,9 +20,7 @@ const fail = (error: string) => ({ ok: false as const, error });
 
 
 export async function extractRecipe(form: FormData) {
-    const supabase = await createClient();
-
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await getUser();
 
     if (!user) return fail("Användaren är inte autentiserad");
 
