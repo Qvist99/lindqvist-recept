@@ -8,6 +8,8 @@ import { insertRecipe } from "@/lib/supabase/queries/recipes"
 import { extractRecipe } from "@/app/admin/actions";
 import { RecipeForm } from "@/components/admin/recipeForm"
 import { useRecipeEditor } from "@/lib/hooks/useRecipeEditor"
+import Link from "next/link"
+import { ChevronLeft } from "lucide-react"
 
 
 export const CreateRecipe = () => {
@@ -67,29 +69,35 @@ export const CreateRecipe = () => {
     }
 
     return (
-        <div className="grid gap-6 lg:grid-cols-[4fr_8fr] pb-12">
-            <UploadCard
-                files={files}
-                onFilesChange={setFiles}
-                text={pasted}
-                onTextChange={setPasted}
-                canExtract={canExtract}
-                extracting={extracting}
-                onExtract={handleExtract}
-                onClear={handleClear}
-                error={null}
-            />
-
-            <RecipeForm state={state} dispatch={dispatch} extracting={extracting}>
-                <PublishBar
-                    remaining={remaining}
-                    valid={valid}
-                    publishing={publishing}
-                    error={publishError}
-                    onPublish={handlePublish}
-                    onDiscard={handleClear}
+        <div className="flex flex-col gap-6">
+            <Link href={`/`} className="text-primary flex items-center gap-2 underline">
+                <ChevronLeft size={16} />
+                Tillbaka till recept
+            </Link>
+            <div className="grid gap-6 lg:grid-cols-[4fr_8fr] pb-12">
+                <UploadCard
+                    files={files}
+                    onFilesChange={setFiles}
+                    text={pasted}
+                    onTextChange={setPasted}
+                    canExtract={canExtract}
+                    extracting={extracting}
+                    onExtract={handleExtract}
+                    onClear={handleClear}
+                    error={null}
                 />
-            </RecipeForm>
+
+                <RecipeForm state={state} dispatch={dispatch} extracting={extracting}>
+                    <PublishBar
+                        remaining={remaining}
+                        valid={valid}
+                        publishing={publishing}
+                        error={publishError}
+                        onPublish={handlePublish}
+                        onDiscard={handleClear}
+                    />
+                </RecipeForm>
+            </div>
         </div>
 
     )
