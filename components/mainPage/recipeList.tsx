@@ -29,10 +29,10 @@ export const RecipeList = ({ promise, query, filters, topPageRef, }: RecipeListP
     const paginated = filtered.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
     useEffect(() => setCurrentPage(1), [query, filters]);
-
+    // Might still be something better to do looks wise for cards with no or very little content
     return (
-        <div className="pb-8 lg:pb-0">
-            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-44 lg:min-h-140">
+        <div className="pb-8">
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-50 lg:min-h-160">
                 {paginated.map((r) =>
                     <Link key={r.id} href={`/recipe/${r.id}`}>
                         <RecipeCard recipe={r} />

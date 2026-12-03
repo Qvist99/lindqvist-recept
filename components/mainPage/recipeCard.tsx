@@ -12,8 +12,8 @@ export const RecipeCard = ({ recipe }: RecipeCardProps) => {
         <Card className="flex flex-col gap-2 p-4 h-full w-full">
             <Tags tags={recipe.tags} />
 
-            <h3 className="text-xl ">{recipe.name}</h3>
-            <p className="line-clamp-2">{recipe.description}</p>
+            <h3 className="text-xl line-clamp-2 shrink-0">{recipe.name}</h3>
+            <p className="line-clamp-2 shrink-0">{recipe.description}</p>
             <BreadCrumbs breadcrumbs={recipe.breadcrumb} />
         </Card>
     );
