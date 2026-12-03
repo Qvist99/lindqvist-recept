@@ -1,6 +1,6 @@
 import { DraftLine, newId } from '@/lib/recipes/draft';
 import { Flag } from "@/lib/recipes/editor-reducer"
-import { useEditorDispatch } from "@/components/admin/recipeEditor";
+import { useEditorDispatch } from "@/components/admin/recipeForm"
 import { SectionCard } from "@/components/admin/sectionCard";
 import { useState } from "react";
 import { TextAreaLabelGroup } from "@/components/admin/textAreaLabelGroup";
@@ -42,7 +42,6 @@ export const InstructionsSection = ({ instructions, flag }: InstructionsSectionP
                             {editingId === instruction.id ? (
                                 <div className="flex flex-col gap-2 w-full">
                                     <TextAreaLabelGroup
-                                        id={`instruction-${instruction.id}`}
                                         label={`Steg ${index + 1}`}
                                         value={instruction.text}
                                         onChange={(e) => dispatch({ type: "edit_line", list: "instructions", id: instruction.id, text: e.target.value })}

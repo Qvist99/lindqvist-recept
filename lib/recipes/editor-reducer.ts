@@ -14,8 +14,8 @@ export type EditorState = {
 }
 
 
-export const initialState = (): EditorState => ({
-    draft: emptyDraft(),
+export const initialState = (initialDraft?: RecipeDraft): EditorState => ({
+    draft: initialDraft ?? emptyDraft(),
     status: "idle",
     error: null,
     flags: {},
@@ -42,6 +42,7 @@ export type Action =
     | { type: "extract_failed"; error: string }
     | { type: "accept"; section: Section }
     | { type: "clear" }
+    | { type: "discard_changes"; draft: RecipeDraft }
 
 
 export function editorReducer(state: EditorState, action: Action): EditorState {
@@ -131,6 +132,8 @@ export function editorReducer(state: EditorState, action: Action): EditorState {
 
         case "clear":
             return initialState();
+        case "discard_changes":
+            return initialState(action.draft);
     }
 }
 

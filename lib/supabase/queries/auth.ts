@@ -4,7 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function getUser() {
     const supabase = await createClient();
-    return supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getUser();
+    return { data, error };
 }
 
 export async function getAuthenticatedUser() {

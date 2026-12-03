@@ -33,3 +33,25 @@ export async function insertRecipe(recipe: Omit<Recipe, "id">) {
         .select("id")
         .single();
 }
+
+
+export async function updateRecipe(id: string, recipe: Partial<Omit<Recipe, "id">>) {
+    const { supabase } = await getAuthenticatedUser();
+
+    return supabase
+        .from("recipes")
+        .update(recipe)
+        .eq("id", id)
+        .select("id")
+        .single();
+}
+
+
+export async function deleteRecipe(id: string) {
+    const { supabase } = await getAuthenticatedUser();
+
+    return supabase
+        .from("recipes")
+        .delete()
+        .eq("id", id);
+}
