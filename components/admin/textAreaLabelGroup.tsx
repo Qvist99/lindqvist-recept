@@ -2,10 +2,10 @@
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
+import { useId } from "react"
 
 // Improve the prop types in future cba at the moment (will never return probably xdd) 
 interface TextAreaLabelGroupProps {
-    id: string;
     value: string;
     onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
     label: string;
@@ -20,7 +20,8 @@ interface TextAreaLabelGroupProps {
 const FLAGGED = "border-amber-500 bg-amber-100";
 
 
-export const TextAreaLabelGroup = ({ id, value, onChange, label, maxLength = undefined, showCharacterCount = false, flagged, disabled, className, textAreaClassName }: TextAreaLabelGroupProps) => {
+export const TextAreaLabelGroup = ({ value, onChange, label, maxLength = undefined, showCharacterCount = false, flagged, disabled, className, textAreaClassName }: TextAreaLabelGroupProps) => {
+    const id = useId();
     return (
         <div className={cn("flex flex-col gap-2", className)}>
             <div className="flex justify-between">

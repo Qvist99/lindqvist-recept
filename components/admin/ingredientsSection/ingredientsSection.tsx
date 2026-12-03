@@ -1,7 +1,7 @@
 import { SectionCard } from "@/components/admin/sectionCard"
 import type { Flag } from "@/lib/recipes/editor-reducer";
 import { newId, type DraftGroup } from "@/lib/recipes/draft"
-import { useEditorDispatch } from "@/components/admin/recipeEditor"
+import { useEditorDispatch } from "@/components/admin/recipeForm"
 import { useState, useEffect } from "react"
 import { IngredientGroup } from "@/components/admin/ingredientsSection/ingredientGroup"
 import { Accordion } from "@/components/ui/accordion"

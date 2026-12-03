@@ -2,7 +2,7 @@ import { memo, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { useEditorDispatch } from "@/components/admin/recipeEditor";
+import { useEditorDispatch } from "@/components/admin/recipeForm"
 import { flagged, type Flag } from "@/lib/recipes/editor-reducer";
 import type { DraftItem } from "@/lib/recipes/draft";
 

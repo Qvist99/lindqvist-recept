@@ -1,5 +1,5 @@
 import { SectionCard } from "@/components/admin/sectionCard"
-import { useEditorDispatch } from "@/components/admin/recipeEditor"
+import { useEditorDispatch } from "@/components/admin/recipeForm"
 import { Fragment } from "react"
 import { RecipeDraft } from "@/lib/recipes/draft"
 import { Label } from "@/components/ui/label"
@@ -45,14 +45,12 @@ export const BasicsSection = ({ draft, flag }: BasicsSectionProps) => {
 
         >
             <InputLabelGroup
-                id="title"
                 value={draft.title}
                 onChange={(e) => dispatch({ type: "set_field", field: "title", value: e.target.value })}
                 label="Titel"
             />
 
             <TextAreaLabelGroup
-                id="description"
                 value={draft.description}
                 onChange={(e) => dispatch({ type: "set_field", field: "description", value: e.target.value })}
                 label="Beskrivning"
