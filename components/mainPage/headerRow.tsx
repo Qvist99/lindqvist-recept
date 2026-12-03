@@ -12,9 +12,9 @@ interface HeaderRowProps extends HeaderProps {
 export const HeaderRow = ({ title, itemCount, ref }: HeaderRowProps) => {
     return (
         <header className="scroll-m-20 flex justify-between items-center" ref={ref}>
-            <h1 className="text-3xl">{title}</h1>
+            <h1 className="text-2xl sm:text-3xl">{title}</h1>
             {itemCount !== undefined && (
-                <p className="text-muted-foreground text-lg font-sans">
+                <p className="text-muted-foreground text-md sm:text-lg font-sans">
                     {itemCount} recept
                 </p>
             )}
