@@ -1,42 +1,27 @@
 "use client"
-import { createContext, useContext, useState, useReducer, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import type { Dispatch } from "react";
-import type { Action } from "@/lib/recipes/editor-reducer"
-import { editorReducer, initialState, needsReview, unresolved } from "@/lib/recipes/editor-reducer"
-import { isDraftEmpty, canPublish, toRecipeInsert, draftFromExtraction } from "@/lib/recipes/draft"
+import { isDraftEmpty, toRecipeInsert, draftFromExtraction } from "@/lib/recipes/draft"
 import { UploadCard } from "@/components/admin/uploadCard/uploadCard"
-import { BasicsSection } from "@/components/admin/basicsSection/basicsSection"
-import { BreadcrumbSection } from "@/components/admin/breadcrumbSection/breadcrumbsSection"
-import { IngredientsSection } from "@/components/admin/ingredientsSection/ingredientsSection"
-import { InstructionsSection } from "@/components/admin/instructionsSection/instructionsSection"
-import { NoteSection } from "@/components/admin/noteSection/noteSection"
 import { PublishBar } from "@/components/admin/publishBar/publishBar"
 import { insertRecipe } from "@/lib/supabase/queries/recipes"
 import { extractRecipe } from "@/app/admin/actions";
+import { RecipeForm } from "@/components/admin/recipeForm"
+import { useRecipeEditor } from "@/lib/hooks/useRecipeEditor"
+import Link from "next/link"
+import { ChevronLeft } from "lucide-react"
 
 
-const DispatchContext = createContext<Dispatch<Action> | null>(null);
+export const CreateRecipe = () => {
+    const { state, dispatch, extracting, remaining, valid } = useRecipeEditor();
 
-
-export function useEditorDispatch() {
-    const ctx = useContext(DispatchContext);
-    if (!ctx) throw new Error("Must be used inside <RecipeEditor>")
-    return ctx;
-}
-
-
-export const RecipeEditor = () => {
-    const [state, dispatch] = useReducer(editorReducer, undefined, initialState)
     const [files, setFiles] = useState<File[]>([]);
     const [pasted, setPasted] = useState("");
     const [publishing, startPublish] = useTransition();
     const [publishError, setPublishError] = useState<string | null>(null);
     const router = useRouter();
 
-    const extracting = state.status === "extracting";
     const canExtract = !extracting && isDraftEmpty(state.draft) && (files.length > 0 || pasted.trim() !== "")
-    const remaining = unresolved(state).length;
 
 
     async function handleExtract() {
@@ -84,9 +69,12 @@ export const RecipeEditor = () => {
     }
 
     return (
-        <DispatchContext value={dispatch}>
+        <div className="flex flex-col gap-6">
+            <Link href={`/`} className="text-primary flex items-center gap-2 underline">
+                <ChevronLeft size={16} />
+                Tillbaka till recept
+            </Link>
             <div className="grid gap-6 lg:grid-cols-[4fr_8fr] pb-12">
-
                 <UploadCard
                     files={files}
                     onFilesChange={setFiles}
@@ -99,27 +87,19 @@ export const RecipeEditor = () => {
                     error={null}
                 />
 
-                <fieldset disabled={extracting} className="flex flex-col gap-4">
-                    <BasicsSection draft={state.draft} flag={needsReview(state, "basics")} />
-                    <BreadcrumbSection draft={state.draft} flag={needsReview(state, "breadcrumb")} />
-                    <IngredientsSection groups={state.draft.ingredients} flag={needsReview(state, "ingredients")} />
-                    <InstructionsSection instructions={state.draft.instructions} flag={needsReview(state, "instructions")} />
-                    <NoteSection note={state.draft.note} flag={needsReview(state, "note")} />
+                <RecipeForm state={state} dispatch={dispatch} extracting={extracting}>
                     <PublishBar
                         remaining={remaining}
-                        valid={canPublish(state)}
+                        valid={valid}
                         publishing={publishing}
                         error={publishError}
                         onPublish={handlePublish}
                         onDiscard={handleClear}
                     />
-                </fieldset>
+                </RecipeForm>
             </div>
-        </DispatchContext>
+        </div>
+
     )
-
-
-
-
 }
 

@@ -144,7 +144,6 @@ export const UploadCard = ({ files, onFilesChange, text, onTextChange, canExtrac
             )}
 
             <TextAreaLabelGroup
-                id="pasted-recipe"
                 label="Eller klistra in receptet som text"
                 value={text}
                 disabled={extracting}

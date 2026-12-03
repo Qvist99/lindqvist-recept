@@ -100,6 +100,28 @@ export function toRecipeInsert(d: RecipeDraft): Omit<Recipe, "id"> {
     };
 }
 
+
+export function draftFromRecipe(r: Recipe): RecipeDraft {
+    const ingredients = r.ingredients.map((g) => {
+        return {
+            id: newId(),
+            name: g.group,
+            items: g.items.map((i) => ({ id: newId(), item: i.item, amount: i.amount || "", unit: i.unit || "" })),
+        };
+    });
+    return {
+        title: r.name,
+        description: r.description || "",
+        tags: r.tags as RecipeTag[],
+        time: r.breadcrumb?.time || "",
+        amount: r.breadcrumb?.amount || "",
+        ingredients: ingredients,
+        instructions: r.instructions.map((text) => ({ id: newId(), text })),
+        note: r.note || ""
+    };
+}
+
+
 export function canPublish(s: EditorState) {
     const valid = recipeInsertSchema.safeParse(toRecipeInsert(s.draft)).success;
     const unresolved = Object.keys(s.flags).filter(k => !s.accepted.includes(k as Section));

@@ -5,7 +5,7 @@ import { IngredientItem } from "@/components/admin/ingredientsSection/ingredient
 import { AccordionItem, AccordionContent, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import { InputLabelGroup } from "@/components/admin/inputLabelGroup";
-import { useEditorDispatch } from "@/components/admin/recipeEditor"
+import { useEditorDispatch } from "@/components/admin/recipeForm"
 import { newId, type DraftGroup } from "@/lib/recipes/draft";
 
 interface IngredientGroupProps {
@@ -35,7 +35,6 @@ export const IngredientGroup = memo(function IngredientGroup({ group, flag, disa
             </AccordionTrigger>
             <AccordionContent className="flex flex-col gap-3 p-1">
                 <InputLabelGroup
-                    id={`group-name-${group.id}`}
                     label="Gruppnamn"
                     value={group.name}
                     onChange={(e) => dispatch({ type: "edit_group", id: group.id, value: e.target.value })}
